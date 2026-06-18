@@ -1,124 +1,62 @@
-![Banner](banner.svg)
+<div align="center">
 
 # git-stash-manager
 
-> Interactive TUI for browsing, previewing, and managing git stashes. Zero external dependencies.
+**Explore, preview, and act on every git stash — without leaving your terminal**
 
-```
-╭─ Stashes ────────────────────────────╮╭─ Preview: stash@{0} ─────────────────────────╮
-│ [0] main    2f  wip: auth refactor   ││ diff --git a/src/auth.ts b/src/auth.ts        │
-│ [1] feat    5f  wip: dashboard UI    ││ index 3f4a1b2..8c9d0e1 100644                 │
-│ [2] main    1f  quick fix attempt    ││ --- a/src/auth.ts                              │
-│                                      ││ +++ b/src/auth.ts                              │
-│                                      ││ @@ -14,7 +14,12 @@ export class AuthService {  │
-│                                      ││ -  async login(user: string) {                 │
-│                                      ││ +  async login(user: string, opts = {}) {      │
-│                                      ││ +    const token = await this.issueToken(user) │
-│                                      ││ +    return token                              │
-│                                      ││                                                │
-╰──────────────────────────────────────╯╰────────────────────────────────────────────────╯
- ↑↓  navigate   p  preview   a  apply   d  drop   s  save   b  branch   ?  help   q  quit
-```
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?labelColor=0B0A09)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)](package.json)
+[![Node >=18](https://img.shields.io/badge/node-%3E%3D18-blue?labelColor=0B0A09)](package.json)
 
-## Features
-
-- **Interactive TUI** — full-screen split-pane interface
-- **Stash list** — index, branch, file count, relative time, message
-- **Live diff preview** — colorized additions/deletions/hunks, scrollable
-- **File status overlay** — A/M/D/R file list per stash
-- **Apply** — apply stash and keep it in the list
-- **Drop** — delete stash with confirmation prompt
-- **Save** — create new stash with optional message
-- **Branch** — apply stash to a new branch (checkout -b)
-- **Non-interactive CLI** — `list`, `show`, `apply`, `drop`, `push` subcommands
-- **Zero external dependencies** — built-in Node.js modules only
-- **Graceful fallback** — clear error message if not in a git repo
+</div>
 
 ## Install
 
 ```bash
-# Global install via npm
-npm install -g git-stash-manager
-
-# Or run directly with npx
-npx git-stash-manager
+npx github:NickCirv/git-stash-manager
 ```
 
-**Requirements:** Node.js >= 18, Git
+Or install globally for the `gsm` shorthand:
+
+```bash
+npm install -g github:NickCirv/git-stash-manager
+```
 
 ## Usage
 
-### Interactive TUI
-
 ```bash
-gsm
-# or
-git-stash-manager
+gsm              # launch interactive TUI
+gsm list         # list all stashes (non-interactive)
+gsm show 0       # print diff for stash@{0}
+gsm apply 2      # apply stash@{2} (keep it)
+gsm drop 1       # drop stash@{1}
+gsm push -m "WIP: auth refactor"   # create a new stash
 ```
 
-### Non-interactive Commands
-
-```bash
-# List all stashes
-gsm list
-
-# Show diff for stash n
-gsm show 0
-
-# Apply stash n (keep it)
-gsm apply 2
-
-# Drop stash n
-gsm drop 1
-
-# Create a new stash
-gsm push
-gsm push --message "WIP: auth refactor"
-gsm push -m "WIP: auth refactor"
 ```
-
-## TUI Key Bindings
+╭─ Stashes ────────────────────────────╮╭─ Preview: stash@{0} ─────────────────────────╮
+│ [0] main    2f  wip: auth refactor   ││ diff --git a/src/auth.ts b/src/auth.ts        │
+│ [1] feat    5f  wip: dashboard UI    ││ @@ -14,7 +14,12 @@ export class AuthService {  │
+│ [2] main    1f  quick fix attempt    ││ -  async login(user: string) {                 │
+│                                      ││ +  async login(user: string, opts = {}) {      │
+╰──────────────────────────────────────╯╰────────────────────────────────────────────────╯
+ ↑↓  navigate   p  preview   a  apply   d  drop   s  save   b  branch   ?  help   q  quit
+```
 
 | Key | Action |
 |-----|--------|
-| `↑` / `k` | Move selection up |
-| `↓` / `j` | Move selection down |
-| `PgUp` | Scroll diff preview up |
-| `PgDn` | Scroll diff preview down |
-| `p` | Reset diff scroll / preview focus |
+| `↑` / `↓` / `j` / `k` | Navigate stash list |
+| `PgUp` / `PgDn` | Scroll diff preview |
 | `a` | Apply selected stash (keep it) |
-| `d` | Drop / delete selected stash (with confirmation) |
+| `d` | Drop selected stash (with confirmation) |
 | `s` | Save new stash (prompts for message) |
-| `b` | Apply stash to a new branch (prompts for branch name) |
+| `b` | Apply stash to a new branch |
 | `?` | Toggle help overlay |
 | `q` | Quit |
-| `Ctrl+C` | Force quit |
 
-## Diff Color Coding
+## What it does
 
-| Color | Meaning |
-|-------|---------|
-| Green | Added lines (`+`) |
-| Red | Removed lines (`-`) |
-| Cyan | Hunk headers (`@@`) |
-| Blue | File diff headers |
-| Dim | Context lines |
+`git-stash-manager` is a full-screen split-pane TUI for git stashes built entirely on Node.js built-ins. The left pane lists every stash with its branch, file count, and age; the right pane shows a colorized diff that scrolls independently. All mutating actions (apply, drop, save, branch-out) are also available as plain subcommands for scripting. No external dependencies — nothing to audit, nothing to break.
 
-## File Status Indicators
-
-| Symbol | Meaning |
-|--------|---------|
-| `A` | Added |
-| `M` | Modified |
-| `D` | Deleted |
-| `R` | Renamed |
-
-## Security
-
-- Zero external dependencies — no supply chain risk
-- Uses `execFileSync` / `spawnSync` only — no shell injection surface
-- No network access — 100% local git operations
-
-## License
-
-MIT
+---
+<sub>Zero dependencies · Node ≥18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
