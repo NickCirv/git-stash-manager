@@ -1,62 +1,59 @@
-<div align="center">
+![git-stash-manager — Nicholas Ashkar repository collection](assets/nicholas-ashkar/banner.png)
 
 # git-stash-manager
 
-**Explore, preview, and act on every git stash — without leaving your terminal**
+Browse Git stashes and manage them from a terminal interface.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?labelColor=0B0A09)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)](package.json)
-[![Node >=18](https://img.shields.io/badge/node-%3E%3D18-blue?labelColor=0B0A09)](package.json)
 
-</div>
-
-## Install
-
-```bash
-npx github:NickCirv/git-stash-manager
-```
-
-Or install globally for the `gsm` shorthand:
-
-```bash
-npm install -g github:NickCirv/git-stash-manager
-```
-
-## Usage
-
-```bash
-gsm              # launch interactive TUI
-gsm list         # list all stashes (non-interactive)
-gsm show 0       # print diff for stash@{0}
-gsm apply 2      # apply stash@{2} (keep it)
-gsm drop 1       # drop stash@{1}
-gsm push -m "WIP: auth refactor"   # create a new stash
-```
-
-```
-╭─ Stashes ────────────────────────────╮╭─ Preview: stash@{0} ─────────────────────────╮
-│ [0] main    2f  wip: auth refactor   ││ diff --git a/src/auth.ts b/src/auth.ts        │
-│ [1] feat    5f  wip: dashboard UI    ││ @@ -14,7 +14,12 @@ export class AuthService {  │
-│ [2] main    1f  quick fix attempt    ││ -  async login(user: string) {                 │
-│                                      ││ +  async login(user: string, opts = {}) {      │
-╰──────────────────────────────────────╯╰────────────────────────────────────────────────╯
- ↑↓  navigate   p  preview   a  apply   d  drop   s  save   b  branch   ?  help   q  quit
-```
-
-| Key | Action |
-|-----|--------|
-| `↑` / `↓` / `j` / `k` | Navigate stash list |
-| `PgUp` / `PgDn` | Scroll diff preview |
-| `a` | Apply selected stash (keep it) |
-| `d` | Drop selected stash (with confirmation) |
-| `s` | Save new stash (prompts for message) |
-| `b` | Apply stash to a new branch |
-| `?` | Toggle help overlay |
-| `q` | Quit |
+<a id="usage"></a>
 
 ## What it does
 
-`git-stash-manager` is a full-screen split-pane TUI for git stashes built entirely on Node.js built-ins. The left pane lists every stash with its branch, file count, and age; the right pane shows a colorized diff that scrolls independently. All mutating actions (apply, drop, save, branch-out) are also available as plain subcommands for scripting. No external dependencies — nothing to audit, nothing to break.
+Provides list, show, apply, drop and push operations, with a two-pane diff preview and branch creation in the TUI. See the pinned [implementation](https://github.com/NickCirv/git-stash-manager/blob/3446ce2208adb1127e531d4ec01e740d63ab7207/index.js).
 
----
-<sub>Zero dependencies · Node ≥18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+
+<a id="install"></a>
+
+## Quickstart
+
+Node requirement from the inspected manifest: **`>=20`**. Requires Git and a local repository with the relevant history. Commands are source-inspected, not executed in this review.
+
+The following example is **source-inspected, not executed**. It uses a pinned checkout; npm package publication is not assumed. Replace project paths or provide the stated input fixtures before running it.
+
+```bash
+git clone https://github.com/NickCirv/git-stash-manager.git
+cd git-stash-manager
+git checkout 3446ce2208adb1127e531d4ec01e740d63ab7207
+npm install --ignore-scripts
+node index.js list
+```
+
+Dependencies are installed with lifecycle scripts disabled in this recipe. Read the package scripts before enabling any lifecycle step required by your environment.
+
+## Usage and reference
+
+`git-stash-manager` | `gsm` are the executable names declared by the package. [Command reference](docs/REFERENCE.md) covers source-backed options and entry points.
+
+## Limits and operational notes
+
+apply changes the worktree and may conflict; drop removes a stash reference. The default invocation starts a TUI rather than a read-only batch report. Review stash content before changing it.
+
+## Development
+
+No runtime checks were executed for this documentation review. The committed smoke test checks entrypoint JavaScript syntax; it does not exercise the command behavior.
+
+| Script | Declared command |
+| --- | --- |
+| `test` | `node --test` |
+
+Work from the pinned source, keep changes focused, and reproduce the affected behavior with a small fixture before proposing a change. Existing contribution and security policies remain authoritative where present.
+
+## Research and status
+
+[Research record](docs/RESEARCH.md) identifies the inspected revision, source evidence, documentation disposition and verification gaps. Static inspection supports the descriptions here; runtime behavior, dependency installation and current hosted services remain unverified.
+
+## License and author
+
+[License](https://github.com/NickCirv/git-stash-manager/blob/3446ce2208adb1127e531d4ec01e740d63ab7207/LICENSE)
+
+[Nicholas Ashkar](https://nicholashkar.com) · Applied AI, systems and consulting.
